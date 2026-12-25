@@ -25,6 +25,5 @@ Projet réalisé en groupe.
 ## Membres du groupe
 
 - Aya BOUHADDOUZ
--Iman KHALTAOUI
+- Iman KHALTAOUI
 - Samia TOUTOUH
-- Samia Toutouh
