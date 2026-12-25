@@ -55,3 +55,27 @@ body {
   border-radius: 6px;
   cursor: pointer;
 }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: auto;
+  min-height: 100vh;
+  padding: 15px;
+}
+
+.jeu {
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (max-width: 420px) {
+  .jeu {
+    padding: 20px;
+  }
+
+  .boutons {
+    flex-direction: column;
+  }
+}
