@@ -1,34 +1,38 @@
-const btnPierre = document.querySelector("#btn-pierre");
-const btnPapier = document.querySelector("#btn-papier");
-const btnCiseaux = document.querySelector("#btn-ciseaux");
+const options = ["pierre", "papier", "ciseaux"];
+const bat = { pierre: "ciseaux", papier: "pierre", ciseaux: "papier" };
+let scoreJoueur = 0;
+let scoreOrdi = 0;
+const get = (id) => document.getElementById(id);
 
-const texteOrdi = document.querySelector("#choix-ordi");
-const texteVerdict = document.querySelector("#verdict");
-
-function choixOrdinateur() {
-  const options = ["pierre", "papier", "ciseaux"];
-  const indexHasard = Math.floor(Math.random() * 3);
-  return options[indexHasard];
+function afficherScore() {
+  get("score-joueur").textContent = scoreJoueur;
+  get("score-ordi").textContent = scoreOrdi;
 }
 
-function jouer(choixJoueur) {
-  const choixOrdi = choixOrdinateur();
-
-  texteOrdi.textContent = "L'ordinateur a choisi : " + choixOrdi;
-
-  if (choixJoueur === choixOrdi) {
-    texteVerdict.textContent = "Égalité !";
-  } else if (
-    (choixJoueur === "pierre" && choixOrdi === "ciseaux") ||
-    (choixJoueur === "papier" && choixOrdi === "pierre") ||
-    (choixJoueur === "ciseaux" && choixOrdi === "papier")
-  ) {
-    texteVerdict.textContent = "Bravo, vous avez gagné !";
+function jouer(joueur) {
+  const ordi = options[Math.floor(Math.random() * 3)];
+  get("detail").textContent = "Vous : " + joueur + " | Ordinateur : " + ordi;
+  let texte = "Perdu !", classe = "perdu";
+  if (joueur === ordi) {
+    texte = "Égalité !"; classe = "egalite";
+  } else if (bat[joueur] === ordi) {
+    scoreJoueur++; texte = "Gagné !"; classe = "gagne";
   } else {
-    texteVerdict.textContent = "Perdu, l'ordinateur gagne !";
+    scoreOrdi++;
   }
+  get("resultat").textContent = texte;
+  get("resultat").className = classe;
+  afficherScore();
 }
 
-btnPierre.addEventListener("click", () => jouer("pierre"));
-btnPapier.addEventListener("click", () => jouer("papier"));
-btnCiseaux.addEventListener("click", () => jouer("ciseaux"));
+document.querySelectorAll("[data-choix]").forEach((b) => {
+  b.addEventListener("click", () => jouer(b.dataset.choix));
+});
+
+get("reset").addEventListener("click", () => {
+  scoreJoueur = 0;
+  scoreOrdi = 0;
+  get("detail").textContent = "À vous de jouer !";
+  get("resultat").textContent = "";
+  afficherScore();
+});
