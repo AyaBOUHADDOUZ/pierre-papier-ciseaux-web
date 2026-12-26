@@ -19,11 +19,11 @@ Projet réalisé en groupe.
 ## Fichiers du projet
 
 - `index.html` : Structure de la page (Aya)
-- `style.css` : Design de la page (Iman)
+- `style.css` : Design de la page (Imane)
 - `script.js` : Logique du jeu (Samia)
 
 ## Membres du groupe
 
 - Aya BOUHADDOUZ
-- Iman KHALTAOUI
+- Imane KHALTAOUI
 - Samia TOUTOUH
